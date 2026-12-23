@@ -1,7 +1,8 @@
 name: ci
 
-# Build et tests sur chaque PR et sur main. Le déploiement (production sur main, preview par
-# branche et PR) est fait par Workers Builds, l'intégration Git de Cloudflare.
+# Modèle commun aux sites (Casa Mocha) : vérification complète sur chaque PR et sur main.
+# Le déploiement (production sur main, preview par branche) est fait par Workers Builds,
+# l'intégration Git de Cloudflare. Chaque dépôt définit `npm run verify` (et `ci:setup` au besoin).
 on:
   push:
     branches: [main]
@@ -15,22 +16,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npm run build
-      - run: npm test
+      - run: npm run ci:setup --if-present
+      - run: npm run verify
 
-  # Fusionne les PR Dependabot mineures et correctifs, seulement après un build et des tests verts.
+  # Fusionne les PR Dependabot mineures et correctifs, seulement après une vérification verte.
+  # Les majeures restent en PR pour relecture.
   automerge:
-    needs: build
+    needs: verify
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:

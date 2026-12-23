@@ -1,0 +1,23 @@
+name: stale-deps
+
+# Garde-fou : une PR de dépendances ouverte depuis plus de 7 jours fait échouer ce job (mail GitHub).
+# En 2026, des mises à jour bloquées sont restées deux mois sans que personne ne le voie.
+on:
+  schedule:
+    - cron: "0 7 * * 2"
+  workflow_dispatch:
+
+permissions:
+  pull-requests: read
+
+jobs:
+  stale-prs:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '7 days ago' +%FT%TZ)
+          gh pr list -R "$GITHUB_REPOSITORY" --state open --json number,title,createdAt,headRefName \
+            --jq ".[] | select((.headRefName | test(\"^(dependabot|renovate)/\")) and .createdAt < \"$since\") | \"#\(.number) \(.title)\"" > stale.txt
+          if [ -s stale.txt ]; then cat stale.txt; echo "::error::PR de dépendances ouvertes depuis plus de 7 jours : fusionner ou fermer"; exit 1; fi

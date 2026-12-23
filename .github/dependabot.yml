@@ -1,5 +1,5 @@
-# Mises à jour automatiques. Les mineures et correctifs sont fusionnés par ci.yml une fois la CI verte,
-# les majeures restent en PR pour relecture.
+# Modèle commun aux sites (Casa Mocha). Chaque lundi, groupé ; mineures et correctifs fusionnés par
+# ci.yml une fois la vérification verte, majeures en PR pour relecture.
 version: 2
 updates:
   - package-ecosystem: npm
