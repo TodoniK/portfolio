@@ -17,7 +17,9 @@
     "test": "playwright test",
     "lighthouse": "node scripts/quality/lighthouse.mjs",
     "deploy": "npm run build && wrangler deploy",
-    "media:icons": "node scripts/media/icons.mjs"
+    "media:icons": "node scripts/media/icons.mjs",
+    "ci:setup": "playwright install --with-deps chromium webkit",
+    "verify": "npm run build && npm test"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
