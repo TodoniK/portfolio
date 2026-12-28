@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
@@ -33,7 +33,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.177.0"
   },
   "allowScripts": {
     "workerd": true,
